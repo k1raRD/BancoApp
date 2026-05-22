@@ -1,0 +1,260 @@
+/* You can add global styles to this file, and also import other style files */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f2f5;
+  color: #333;
+}
+
+/* ==============================
+   BOTONES
+============================== */
+.btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn:hover        { filter: brightness(0.92); }
+.btn:disabled     { opacity: 0.6; cursor: not-allowed; }
+.btn--primary     { background-color: #f5c518; color: #1a1a2e; }
+.btn--danger      { background-color: #e74c3c; color: #fff; }
+.btn--secondary   { background-color: #6c757d; color: #fff; }
+.btn--sm          { padding: 4px 12px; font-size: 0.8rem; }
+
+/* ==============================
+   TABLA
+============================== */
+.table-wrapper {
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th {
+  background-color: #fff;
+  color: #555;
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.88rem;
+  color: #444;
+}
+
+.table tr:last-child td  { border-bottom: none; }
+.table tbody tr:hover td { background-color: #fafbfc; }
+
+/* ==============================
+   FORMULARIOS
+============================== */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.form-control {
+  padding: 8px 10px;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  background: #fff;
+  color: #333;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: #f5c518;
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.15);
+}
+
+.form-control:disabled {
+  background-color: #f5f5f5;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.form-control.is-invalid { border-color: #e74c3c; }
+
+.error-msg {
+  font-size: 0.78rem;
+  color: #e74c3c;
+}
+
+/* ==============================
+   BADGE
+============================== */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.badge--active   { background-color: #e6f9ee; color: #1a8a45; }
+.badge--inactive { background-color: #fde8e8; color: #b91c1c; }
+.badge--credito  { background-color: #e6f9ee; color: #1a8a45; }
+.badge--debito   { background-color: #fde8e8; color: #b91c1c; }
+.badge--tipo     { background-color: #e8f0fe; color: #1a56db; }
+
+/* ==============================
+   CARD
+============================== */
+.card {
+  background: #fff;
+  border-radius: 6px;
+  padding: 20px 24px;
+  border: 1px solid #e0e0e0;
+}
+
+/* ==============================
+   MODAL
+============================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 8px;
+  padding: 28px 32px;
+  width: 520px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+}
+
+.modal__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.modal__title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.modal__close {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #aaa;
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.modal__close:hover { background: #f0f0f0; color: #555; }
+
+.modal__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+/* ==============================
+   NOTIFICACIÓN
+============================== */
+.notification-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ==============================
+   UTILIDADES
+============================== */
+.text-right  { text-align: right; }
+.valor-credito { color: #1a8a45; font-weight: 600; }
+.valor-debito  { color: #e74c3c; font-weight: 600; }
+.saldo-positivo { color: #1a8a45; font-weight: 600; }
+.saldo-cero     { color: #e74c3c; font-weight: 600; }
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.table__empty {
+  text-align: center;
+  padding: 40px;
+  color: #aaa;
+  font-size: 0.9rem;
+}
+
+.search-bar {
+  padding: 7px 12px;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  width: 260px;
+  transition: border-color 0.2s;
+}
+
+.search-bar:focus {
+  outline: none;
+  border-color: #f5c518;
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: #999;
+  margin-top: 3px;
+}

@@ -1,0 +1,74 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+  <div class="form-group">
+    <label>Cuenta *</label>
+    <select class="form-control"
+      [ngClass]="{ 'is-invalid': isInvalid('numeroCuenta') }"
+      formControlName="numeroCuenta">
+      <option value="">Seleccionar cuenta...</option>
+      <option *ngFor="let cuenta of cuentas" [value]="cuenta.numeroCuenta">
+        {{ cuenta.numeroCuenta }} — {{ cuenta.tipoCuenta }} ({{ cuenta.clienteId }})
+      </option>
+    </select>
+    <span class="error-msg" *ngIf="isInvalid('numeroCuenta')">
+      {{ getError('numeroCuenta') }}
+    </span>
+
+    <!-- Saldo disponible -->
+    <div class="saldo-info" *ngIf="cuentaSeleccionada">
+      <span>Saldo disponible:</span>
+      <span [ngClass]="{
+        'saldo-positivo': cuentaSeleccionada.saldoDisponible > 0,
+        'saldo-cero':     cuentaSeleccionada.saldoDisponible === 0
+      }">
+        {{ cuentaSeleccionada.saldoDisponible | currency:'USD':'symbol':'1.2-2' }}
+      </span>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Tipo de Movimiento *</label>
+      <select class="form-control"
+        [ngClass]="{ 'is-invalid': isInvalid('tipoMovimiento') }"
+        formControlName="tipoMovimiento">
+        <option value="">Seleccionar...</option>
+        <option value="CREDITO">Crédito</option>
+        <option value="DEBITO">Débito</option>
+      </select>
+      <span class="error-msg" *ngIf="isInvalid('tipoMovimiento')">
+        {{ getError('tipoMovimiento') }}
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Valor *</label>
+      <input class="form-control" type="number" step="0.01"
+        [ngClass]="{ 'is-invalid': isInvalid('valor') }"
+        formControlName="valor"
+        placeholder="Ej: 100.00" />
+      <span class="error-msg" *ngIf="isInvalid('valor')">
+        {{ getError('valor') }}
+      </span>
+    </div>
+  </div>
+
+  <!-- Alerta saldo cero -->
+  <div class="alert alert--warning"
+    *ngIf="cuentaSeleccionada &&
+           cuentaSeleccionada.saldoDisponible === 0 &&
+           form.get('tipoMovimiento')?.value === 'DEBITO'">
+    ⚠️ Esta cuenta no tiene saldo disponible para débitos.
+  </div>
+
+  <div class="modal__footer">
+    <button type="button" class="btn btn--secondary"
+      (click)="cancel()" [disabled]="submitting">
+      Cancelar
+    </button>
+    <button type="submit" class="btn btn--primary" [disabled]="submitting">
+      {{ submitting ? 'Registrando...' : 'Registrar' }}
+    </button>
+  </div>
+
+</form>

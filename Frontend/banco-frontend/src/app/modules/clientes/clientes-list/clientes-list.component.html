@@ -1,0 +1,98 @@
+<div class="page">
+
+  <!-- Header: título + búsqueda + botón nuevo -->
+  <div class="page-header">
+    <h2>Clientes</h2>
+    <div class="page-header__right">
+      <input
+        type="text"
+        class="search-bar"
+        placeholder="Buscar por nombre, ID o identificación..."
+        [formControl]="searchControl" />
+      <button class="btn btn--primary" (click)="openCreate()">+ Nuevo</button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Cargando...</div>
+
+  <!-- Tabla en card -->
+  <div *ngIf="!loading" class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Cliente ID</th>
+          <th>Nombre</th>
+          <th>Género</th>
+          <th>Edad</th>
+          <th>Identificación</th>
+          <th>Teléfono</th>
+          <th>Dirección</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="filteredClientes.length === 0">
+          <td colspan="9" class="table__empty">
+            No se encontraron clientes
+          </td>
+        </tr>
+        <tr *ngFor="let cliente of filteredClientes">
+          <td>{{ cliente.clienteId }}</td>
+          <td><strong>{{ cliente.nombre }}</strong></td>
+          <td>{{ cliente.genero }}</td>
+          <td>{{ cliente.edad }}</td>
+          <td>{{ cliente.identificacion }}</td>
+          <td>{{ cliente.telefono }}</td>
+          <td>{{ cliente.direccion }}</td>
+          <td>
+            <span class="badge"
+              [ngClass]="{
+                'badge--active':   cliente.estado,
+                'badge--inactive': !cliente.estado
+              }">
+              {{ cliente.estado ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+          <td>
+            <div class="table__actions">
+              <button class="btn btn--secondary btn--sm"
+                (click)="openEdit(cliente)">Editar</button>
+              <button class="btn btn--danger btn--sm"
+                (click)="delete(cliente)">Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="showForm" (click)="closeForm()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal__header">
+      <h3 class="modal__title">
+        {{ selectedCliente ? 'Editar Cliente' : 'Nuevo Cliente' }}
+      </h3>
+      <button class="modal__close" (click)="closeForm()">✕</button>
+    </div>
+    <app-clientes-form
+      [cliente]="selectedCliente"
+      (saved)="onSaved()"
+      (cancelled)="closeForm()">
+    </app-clientes-form>
+  </div>
+</div>
+
+<app-confirmation-dialog
+  [visible]="showDialog"
+  [title]="dialogTitle"
+  [message]="dialogMessage"
+  confirmText="Sí, eliminar"
+  cancelText="Cancelar"
+  (confirmed)="onDialogConfirmed()"
+  (cancelled)="onDialogCancelled()">
+</app-confirmation-dialog>

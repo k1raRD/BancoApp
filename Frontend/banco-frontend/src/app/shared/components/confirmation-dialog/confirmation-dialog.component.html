@@ -1,0 +1,27 @@
+<div class="dialog-overlay" *ngIf="visible" (click)="cancel()">
+  <div class="dialog" (click)="$event.stopPropagation()">
+
+    <div class="dialog__icon">
+      <svg xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="12" y1="8" x2="12" y2="12"/>
+        <line x1="12" y1="16" x2="12.01" y2="16"/>
+      </svg>
+    </div>
+
+    <h3 class="dialog__title">{{ title }}</h3>
+    <p class="dialog__message">{{ message }}</p>
+
+    <div class="dialog__actions">
+      <button class="btn btn--secondary" (click)="cancel()">
+        {{ cancelText }}
+      </button>
+      <button class="btn btn--danger" (click)="confirm()">
+        {{ confirmText }}
+      </button>
+    </div>
+
+  </div>
+</div>

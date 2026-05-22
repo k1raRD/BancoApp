@@ -1,0 +1,104 @@
+<div class="page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h2>Cuentas</h2>
+    <div class="page-header__right">
+      <input
+        type="text"
+        class="search-bar"
+        placeholder="Buscar por número, cliente o tipo..."
+        [formControl]="searchControl" />
+      <button class="btn btn--primary" (click)="openCreate()">+ Nueva</button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Cargando...</div>
+
+  <!-- Tabla -->
+  <div *ngIf="!loading" class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Número Cuenta</th>
+          <th>Tipo</th>
+          <th>Saldo Inicial</th>
+          <th>Saldo Disponible</th>
+          <th>Estado</th>
+          <th>Cliente</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="filteredCuentas.length === 0">
+          <td colspan="7" class="table__empty">
+            No se encontraron cuentas
+          </td>
+        </tr>
+        <tr *ngFor="let cuenta of filteredCuentas">
+          <td><strong>{{ cuenta.numeroCuenta }}</strong></td>
+          <td>
+            <span class="badge badge--tipo">{{ cuenta.tipoCuenta }}</span>
+          </td>
+          <td class="text-right">
+            {{ cuenta.saldoInicial | currency:'USD':'symbol':'1.2-2' }}
+          </td>
+          <td class="text-right">
+            <span [ngClass]="{
+              'saldo-positivo': cuenta.saldoDisponible > 0,
+              'saldo-cero':     cuenta.saldoDisponible === 0
+            }">
+              {{ cuenta.saldoDisponible | currency:'USD':'symbol':'1.2-2' }}
+            </span>
+          </td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'badge--active':   cuenta.estado,
+              'badge--inactive': !cuenta.estado
+            }">
+              {{ cuenta.estado ? 'Activa' : 'Inactiva' }}
+            </span>
+          </td>
+          <td>{{ cuenta.clienteId }}</td>
+          <td>
+            <div class="table__actions">
+              <button class="btn btn--secondary btn--sm"
+                (click)="openEdit(cuenta)">Editar</button>
+              <button class="btn btn--danger btn--sm"
+                (click)="delete(cuenta)">Eliminar</button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="showForm" (click)="closeForm()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal__header">
+      <h3 class="modal__title">
+        {{ selectedCuenta ? 'Editar Cuenta' : 'Nueva Cuenta' }}
+      </h3>
+      <button class="modal__close" (click)="closeForm()">✕</button>
+    </div>
+    <app-cuentas-form
+      [cuenta]="selectedCuenta"
+      (saved)="onSaved()"
+      (cancelled)="closeForm()">
+    </app-cuentas-form>
+  </div>
+</div>
+
+<app-confirmation-dialog
+  [visible]="showDialog"
+  [title]="dialogTitle"
+  [message]="dialogMessage"
+  confirmText="Sí, eliminar"
+  cancelText="Cancelar"
+  (confirmed)="onDialogConfirmed()"
+  (cancelled)="onDialogCancelled()">
+</app-confirmation-dialog>

@@ -1,0 +1,8 @@
+<div class="notification-container">
+  <div
+    *ngFor="let n of notifications"
+    class="notification notification--{{ n.type }}">
+    {{ n.message }}
+    <button class="notification__close" (click)="remove(n.id)">✕</button>
+  </div>
+</div>

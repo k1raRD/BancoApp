@@ -1,0 +1,105 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Cliente ID *</label>
+      <input class="form-control" [ngClass]="{ 'is-invalid': isInvalid('clienteId') }" formControlName="clienteId"
+        placeholder="Ej: jose123" />
+      <span class="error-msg" *ngIf="isInvalid('clienteId')">
+        {{ getError('clienteId') }}
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Nombre completo *</label>
+      <input class="form-control" [ngClass]="{ 'is-invalid': isInvalid('nombre') }" formControlName="nombre"
+        placeholder="Ej: Jose Lema" />
+      <span class="error-msg" *ngIf="isInvalid('nombre')">
+        {{ getError('nombre') }}
+      </span>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Género *</label>
+      <select class="form-control" [ngClass]="{ 'is-invalid': isInvalid('genero') }" formControlName="genero">
+        <option value="">Seleccionar...</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Femenino">Femenino</option>
+        <option value="Otro">Otro</option>
+      </select>
+      <span class="error-msg" *ngIf="isInvalid('genero')">
+        {{ getError('genero') }}
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Edad *</label>
+      <input class="form-control" type="number" [ngClass]="{ 'is-invalid': isInvalid('edad') }" formControlName="edad"
+        placeholder="Ej: 30" />
+      <span class="error-msg" *ngIf="isInvalid('edad')">
+        {{ getError('edad') }}
+      </span>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Identificación *</label>
+      <input class="form-control" [ngClass]="{ 'is-invalid': isInvalid('identificacion') }"
+        formControlName="identificacion" placeholder="Ej: 1234567890" />
+      <span class="error-msg" *ngIf="isInvalid('identificacion')">
+        {{ getError('identificacion') }}
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Teléfono *</label>
+      <input class="form-control" [ngClass]="{ 'is-invalid': isInvalid('telefono') }" formControlName="telefono"
+        placeholder="Ej: 098254785" />
+      <span class="error-msg" *ngIf="isInvalid('telefono')">
+        {{ getError('telefono') }}
+      </span>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Dirección *</label>
+    <input class="form-control" [ngClass]="{ 'is-invalid': isInvalid('direccion') }" formControlName="direccion"
+      placeholder="Ej: Otavalo sn y principal" />
+    <span class="error-msg" *ngIf="isInvalid('direccion')">
+      {{ getError('direccion') }}
+    </span>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Contraseña {{ cliente ? '' : '*' }}</label>
+      <input class="form-control" type="password" [ngClass]="{ 'is-invalid': isInvalid('contrasena') }"
+        formControlName="contrasena"
+        placeholder="{{ cliente ? 'Dejar vacío para no cambiar' : 'Mínimo 4 caracteres' }}" />
+      <span class="error-msg" *ngIf="isInvalid('contrasena')">
+        {{ getError('contrasena') }}
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Estado *</label>
+      <select class="form-control" formControlName="estado">
+        <option [ngValue]="true">Activo</option>
+        <option [ngValue]="false">Inactivo</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="modal__footer">
+    <button type="button" class="btn btn--secondary" (click)="cancel()" [disabled]="submitting">
+      Cancelar
+    </button>
+    <button type="submit" class="btn btn--primary" [disabled]="submitting">
+      {{ submitting ? 'Guardando...' : (cliente ? 'Actualizar' : 'Crear') }}
+    </button>
+  </div>
+
+</form>

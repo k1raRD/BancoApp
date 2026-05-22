@@ -1,0 +1,76 @@
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.page-header h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+/* Filtros */
+.filtros {
+  margin-bottom: 20px;
+  padding: 20px 24px;
+}
+
+.filtros__grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 16px;
+  align-items: end;
+}
+
+.filtros__actions {
+  display: flex;
+  gap: 8px;
+  padding-bottom: 16px;
+}
+
+/* Resumen */
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.resumen__card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-left: 4px solid transparent;
+}
+
+.resumen__card--credito { border-left-color: #1a8a45; }
+.resumen__card--debito  { border-left-color: #e74c3c; }
+.resumen__card--saldo   { border-left-color: #f5c518; }
+
+.resumen__label {
+  font-size: 0.76rem;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+.resumen__valor {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+/* Tabla vacía con card */
+.table__empty.table-wrapper {
+  padding: 40px;
+  text-align: center;
+  color: #aaa;
+  font-size: 0.9rem;
+}

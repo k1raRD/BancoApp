@@ -1,0 +1,144 @@
+<div class="page">
+
+  <div class="page-header">
+    <h2>Reportes — Estado de Cuenta</h2>
+  </div>
+
+  <div class="card filtros">
+    <form [formGroup]="form" (ngSubmit)="buscar()" novalidate>
+      <div class="filtros__grid">
+
+        <div class="form-group">
+          <label>Cliente *</label>
+          <select class="form-control"
+            [ngClass]="{ 'is-invalid': isInvalid('clienteId') }"
+            formControlName="clienteId">
+            <option value="">Seleccionar cliente...</option>
+            <option *ngFor="let c of clientes" [value]="c.clienteId">
+              {{ c.nombre }} ({{ c.clienteId }})
+            </option>
+          </select>
+          <span class="error-msg" *ngIf="isInvalid('clienteId')">
+            Seleccione un cliente
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Fecha Inicio *</label>
+          <input class="form-control" type="date"
+            [ngClass]="{ 'is-invalid': isInvalid('fechaInicio') }"
+            formControlName="fechaInicio" />
+          <span class="error-msg" *ngIf="isInvalid('fechaInicio')">
+            Seleccione fecha de inicio
+          </span>
+        </div>
+
+        <div class="form-group">
+          <label>Fecha Fin *</label>
+          <input class="form-control" type="date"
+            [ngClass]="{ 'is-invalid': isInvalid('fechaFin') }"
+            formControlName="fechaFin" />
+          <span class="error-msg" *ngIf="isInvalid('fechaFin')">
+            Seleccione fecha de fin
+          </span>
+        </div>
+
+        <div class="filtros__actions">
+          <button type="submit" class="btn btn--primary"
+            [disabled]="loading">
+            {{ loading ? 'Buscando...' : 'Buscar' }}
+          </button>
+          <button type="button" class="btn btn--secondary"
+            [disabled]="!estadoCuenta"
+            (click)="descargarPdf()">
+            ⬇ PDF
+          </button>
+        </div>
+
+      </div>
+
+      <span class="error-msg" *ngIf="form.errors?.['rangoInvalido']">
+        La fecha inicio no puede ser mayor a la fecha fin
+      </span>
+    </form>
+  </div>
+
+  <div class="resumen" *ngIf="estadoCuenta">
+    <div class="resumen__card resumen__card--credito">
+      <span class="resumen__label">Total Créditos</span>
+      <span class="resumen__valor">
+        {{ totalCreditos | currency:'USD':'symbol':'1.2-2' }}
+      </span>
+    </div>
+    <div class="resumen__card resumen__card--debito">
+      <span class="resumen__label">Total Débitos</span>
+      <span class="resumen__valor">
+        {{ totalDebitos | currency:'USD':'symbol':'1.2-2' }}
+      </span>
+    </div>
+    <div class="resumen__card resumen__card--saldo">
+      <span class="resumen__label">Saldo Final</span>
+      <span class="resumen__valor">
+        {{ saldoFinal | currency:'USD':'symbol':'1.2-2' }}
+      </span>
+    </div>
+  </div>
+
+  <div *ngIf="searched">
+    <div *ngIf="loading" class="loading">Generando reporte...</div>
+
+    <div *ngIf="!loading && movimientos.length > 0" class="table-wrapper">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Fecha</th>
+            <th>Cliente</th>
+            <th>N° Cuenta</th>
+            <th>Tipo</th>
+            <th>Saldo Inicial</th>
+            <th>Estado</th>
+            <th>Movimiento</th>
+            <th>Saldo Disp.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let r of movimientos">
+            <td>{{ r.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+            <td><strong>{{ r.cliente }}</strong></td>
+            <td>{{ r.numeroCuenta }}</td>
+            <td>
+              <span class="badge badge--tipo">{{ r.tipoCuenta }}</span>
+            </td>
+            <td class="text-right">
+              {{ r.saldoInicial | currency:'USD':'symbol':'1.2-2' }}
+            </td>
+            <td>
+              <span class="badge" [ngClass]="{
+                'badge--active':   r.estado,
+                'badge--inactive': !r.estado
+              }">
+                {{ r.estado ? 'Activa' : 'Inactiva' }}
+              </span>
+            </td>
+            <td class="text-right" [ngClass]="{
+              'valor-credito': r.movimiento > 0,
+              'valor-debito':  r.movimiento < 0
+            }">
+              {{ r.movimiento | currency:'USD':'symbol':'1.2-2' }}
+            </td>
+            <td class="text-right">
+              {{ r.saldoDisponible | currency:'USD':'symbol':'1.2-2' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="!loading && movimientos.length === 0"
+      class="table__empty table-wrapper">
+      No se encontraron movimientos en el período seleccionado
+    </div>
+
+  </div>
+
+</div>

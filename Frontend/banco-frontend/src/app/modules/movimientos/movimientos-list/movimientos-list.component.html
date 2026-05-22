@@ -1,0 +1,94 @@
+<div class="page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h2>Movimientos</h2>
+    <div class="page-header__right">
+      <input
+        type="text"
+        class="search-bar"
+        placeholder="Buscar por cuenta o tipo..."
+        [formControl]="searchControl" />
+      <button class="btn btn--primary" (click)="openCreate()">+ Nuevo</button>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="loading" class="loading">Cargando...</div>
+
+  <!-- Tabla -->
+  <div *ngIf="!loading" class="table-wrapper">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Fecha</th>
+          <th>Cuenta</th>
+          <th>Tipo</th>
+          <th>Valor</th>
+          <th>Saldo</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngIf="filteredMovimientos.length === 0">
+          <td colspan="7" class="table__empty">
+            No se encontraron movimientos
+          </td>
+        </tr>
+        <tr *ngFor="let mov of filteredMovimientos">
+          <td>{{ mov.id }}</td>
+          <td>{{ mov.fecha | date:'dd/MM/yyyy HH:mm' }}</td>
+          <td><strong>{{ mov.numeroCuenta }}</strong></td>
+          <td>
+            <span class="badge" [ngClass]="{
+              'badge--credito': !isDebito(mov),
+              'badge--debito':   isDebito(mov)
+            }">
+              {{ mov.tipoMovimiento }}
+            </span>
+          </td>
+          <td [ngClass]="{
+            'valor-credito': !isDebito(mov),
+            'valor-debito':   isDebito(mov)
+          }">
+            {{ mov.valor | currency:'USD':'symbol':'1.2-2' }}
+          </td>
+          <td>
+            {{ mov.saldo | currency:'USD':'symbol':'1.2-2' }}
+          </td>
+          <td>
+            <button class="btn btn--danger btn--sm"
+              (click)="delete(mov)">Eliminar</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" *ngIf="showForm" (click)="closeForm()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <div class="modal__header">
+      <h3 class="modal__title">Nuevo Movimiento</h3>
+      <button class="modal__close" (click)="closeForm()">✕</button>
+    </div>
+    <app-movimientos-form
+      (saved)="onSaved()"
+      (cancelled)="closeForm()">
+    </app-movimientos-form>
+  </div>
+</div>
+
+<!-- Delete dialog -->
+<app-confirmation-dialog
+  [visible]="showDialog"
+  [title]="dialogTitle"
+  [message]="dialogMessage"
+  confirmText="Sí, eliminar"
+  cancelText="Cancelar"
+  (confirmed)="onDialogConfirmed()"
+  (cancelled)="onDialogCancelled()">
+</app-confirmation-dialog>

@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: banco-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       ${DB_NAME}
+      POSTGRES_USER:     ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${DB_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./Backend/banco-app/BaseDatos.sql:/docker-entrypoint-initdb.d/BaseDatos.sql
+    networks:
+      - banco-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  banco-app:
+    build:
+      context: ./Backend/banco-app
+      dockerfile: Dockerfile
+    container_name: banco-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DB_HOST:       postgres
+      DB_PORT:       5432
+      DB_NAME:       ${DB_NAME}
+      DB_USER:       ${DB_USER}
+      DB_PASSWORD:   ${DB_PASSWORD}
+      SERVER_PORT:   ${SERVER_PORT}
+      JPA_DDL_AUTO:  ${JPA_DDL_AUTO}
+      JPA_SHOW_SQL:  ${JPA_SHOW_SQL}
+      LOG_LEVEL:     ${LOG_LEVEL}
+    ports:
+      - "${SERVER_PORT}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - banco-network
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:8080/api/clientes || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+
+  banco-frontend:
+    build:
+      context: ./Frontend/banco-frontend
+      dockerfile: Dockerfile
+    container_name: banco-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT}:80"
+    depends_on:
+      banco-app:
+        condition: service_healthy
+    networks:
+      - banco-network
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  banco-network:
+    driver: bridge

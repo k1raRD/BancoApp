@@ -1,0 +1,29 @@
+# Java
+target/
+*.class
+*.jar
+
+# Maven
+.mvn/
+!.mvn/wrapper/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# Env
+.env
+*.env.local
+
+# Logs
+*.log
+logs/
+
+# Docker
+docker-compose.override.yml

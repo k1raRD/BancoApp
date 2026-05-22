@@ -1,0 +1,79 @@
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Número de Cuenta *</label>
+      <input class="form-control"
+        [ngClass]="{ 'is-invalid': isInvalid('numeroCuenta') }"
+        formControlName="numeroCuenta"
+        placeholder="Ej: 478758" />
+      <span class="error-msg" *ngIf="isInvalid('numeroCuenta')">
+        {{ getError('numeroCuenta') }}
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Tipo de Cuenta *</label>
+      <select class="form-control"
+        [ngClass]="{ 'is-invalid': isInvalid('tipoCuenta') }"
+        formControlName="tipoCuenta">
+        <option value="">Seleccionar...</option>
+        <option value="AHORRO">Ahorro</option>
+        <option value="CORRIENTE">Corriente</option>
+      </select>
+      <span class="error-msg" *ngIf="isInvalid('tipoCuenta')">
+        {{ getError('tipoCuenta') }}
+      </span>
+    </div>
+  </div>
+
+  <div class="form-row">
+    <div class="form-group">
+      <label>Saldo Inicial *</label>
+      <input class="form-control" type="number" step="0.01"
+        [ngClass]="{ 'is-invalid': isInvalid('saldoInicial') }"
+        formControlName="saldoInicial"
+        placeholder="Ej: 1000.00" />
+      <span class="error-msg" *ngIf="isInvalid('saldoInicial')">
+        {{ getError('saldoInicial') }}
+      </span>
+      <span class="hint" *ngIf="cuenta">
+        El saldo inicial no se puede modificar
+      </span>
+    </div>
+
+    <div class="form-group">
+      <label>Estado *</label>
+      <select class="form-control" formControlName="estado">
+        <option [ngValue]="true">Activa</option>
+        <option [ngValue]="false">Inactiva</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>Cliente *</label>
+    <select class="form-control"
+      [ngClass]="{ 'is-invalid': isInvalid('clienteId') }"
+      formControlName="clienteId">
+      <option value="">Seleccionar cliente...</option>
+      <option *ngFor="let cliente of clientes" [value]="cliente.clienteId">
+        {{ cliente.nombre }} ({{ cliente.clienteId }})
+      </option>
+    </select>
+    <span class="error-msg" *ngIf="isInvalid('clienteId')">
+      {{ getError('clienteId') }}
+    </span>
+  </div>
+
+  <div class="modal__footer">
+    <button type="button" class="btn btn--secondary"
+      (click)="cancel()" [disabled]="submitting">
+      Cancelar
+    </button>
+    <button type="submit" class="btn btn--primary" [disabled]="submitting">
+      {{ submitting ? 'Guardando...' : (cuenta ? 'Actualizar' : 'Crear') }}
+    </button>
+  </div>
+
+</form>
